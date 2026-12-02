@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<robot name="gemi">
+
+  <link name="base_link">
+    <!-- Govde -->
+    <visual>
+      <origin xyz="0 0 0.1"/>
+      <geometry><box size="1.0 0.4 0.2"/></geometry>
+    </visual>
+    <!-- Sivri burun: 45 derece dondurulmus kutu -->
+    <visual>
+      <origin xyz="0.5 0 0.1" rpy="0 0 0.7854"/>
+      <geometry><box size="0.283 0.283 0.2"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.1 0 0.1"/>
+      <geometry><box size="1.2 0.4 0.2"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.1"/>
+      <mass value="5.0"/>
+      <inertia ixx="0.083" ixy="0" ixz="0" iyy="0.433" iyz="0" izz="0.483"/>
+    </inertial>
+  </link>
+
+  <link name="kamara">
+    <visual>
+      <geometry><box size="0.35 0.3 0.2"/></geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.05 0 0.3"/>
+      <geometry><cylinder radius="0.02" length="0.4"/></geometry>
+    </visual>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.005"/>
+    </inertial>
+  </link>
+
+  <joint name="kamara_baglanti" type="fixed">
+    <parent link="base_link"/>
+    <child link="kamara"/>
+    <origin xyz="-0.15 0 0.3"/>
+  </joint>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/Red</material>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo reference="kamara">
+    <material>Gazebo/White</material>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="gemi_hareket" filename="libgazebo_ros_planar_move.so">
+      <update_rate>50</update_rate>
+      <publish_rate>20</publish_rate>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+    </plugin>
+  </gazebo>
+
+</robot>

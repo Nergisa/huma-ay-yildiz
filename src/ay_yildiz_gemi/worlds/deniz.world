@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="deniz">
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- Mavi, duz bir "deniz" zemini -->
+    <model name="deniz">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material>
+            <ambient>0.0 0.25 0.5 1</ambient>
+            <diffuse>0.0 0.35 0.7 1</diffuse>
+            <specular>0.3 0.3 0.3 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Kamera rotayi yukaridan gorecek sekilde -->
+    <gui>
+      <camera name="user_camera">
+        <pose>1.5 -9 11 0 0.85 1.5708</pose>
+      </camera>
+    </gui>
+  </world>
+</sdf>

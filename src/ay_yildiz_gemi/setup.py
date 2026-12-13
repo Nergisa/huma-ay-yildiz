@@ -26,6 +26,7 @@ setup(
     entry_points={
         'console_scripts': [
             'hilal_node = ay_yildiz_gemi.hilal_node:main',
+            'yildiz_node = ay_yildiz_gemi.yildiz_node:main',
         ],
     },
 )

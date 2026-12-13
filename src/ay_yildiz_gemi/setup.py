@@ -25,6 +25,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'hilal_node = ay_yildiz_gemi.hilal_node:main',
         ],
     },
 )

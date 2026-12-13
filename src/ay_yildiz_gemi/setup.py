@@ -15,6 +15,7 @@ setup(
         (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
         (os.path.join('share', package_name, 'urdf'), glob('urdf/*.urdf')),
         (os.path.join('share', package_name, 'worlds'), glob('worlds/*.world')),
+        (os.path.join('share', package_name, 'rviz'), glob('rviz/*.rviz')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -27,6 +28,7 @@ setup(
         'console_scripts': [
             'hilal_node = ay_yildiz_gemi.hilal_node:main',
             'yildiz_node = ay_yildiz_gemi.yildiz_node:main',
+            'iz_node = ay_yildiz_gemi.iz_node:main',
         ],
     },
 )
